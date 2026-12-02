@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="ひとひらは、写真と一言を楽しむNostrクライアントです。" />
+    <title>ひとひらについて — 写真と一言の日記</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/about.html" aria-label="ひとひらについて"><span class="brand-mark">h.</span><span>ひとひら</span></a>
+      <nav class="nav-links" aria-label="ナビゲーション"><a href="#example">投稿例</a><a href="#about">この場所について</a></nav>
+    </header>
+    <main id="about">
+      <section class="hero about-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A PHOTO, A SMALL NOTE</p>
+          <h1>今日のことを、<br /><em>一枚と一言で。</em></h1>
+          <p class="intro-copy">流れていく日々に、ちいさな栞を。<br />ひとひらは、写真と一言の日記を楽しむNostrクライアントです。</p>
+          <a class="scroll-cue" href="#example"><span class="scroll-dot"></span>投稿例を見る <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="今日の一枚を飾るイラスト">
+          <div class="art-sun"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-leaf leaf-three"></div>
+          <div class="art-note"><span class="art-note-top">A LITTLE MOMENT</span><span class="art-note-title">日々の<br />かけら</span><span class="art-note-date">NO. 001 · EVERYDAY</span><span class="art-note-stamp">✳</span></div>
+          <span class="art-caption">COLLECT MOMENTS, NOT THINGS</span>
+        </div>
+        <span class="hero-index">SCROLL TO COLLECT <i></i> ↓</span>
+      </section>
+      <section class="example-section" id="example">
+        <div class="example-heading"><div><p class="eyebrow">A NOTE FROM SOMEONE</p><h2>たとえば、こんな一枚。</h2></div><p>写真の下に、<br />その日のひとこと。</p></div>
+        <article class="example-card">
+          <div class="example-photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85" alt="夕暮れの山と草原" loading="lazy"/><span class="example-label">POST EXAMPLE</span></div>
+          <div class="example-note"><div class="example-author"><span class="example-avatar">s</span><span><strong>さくら</strong><small>ID 7a2c91…4be0</small></span><time>今日 · 17:42</time></div><p>帰り道、空が思ったより広かった。<br />立ち止まってよかった。</p><div class="note-tags"><span class="note-tag">#ひとこと</span><span class="note-tag">#日常</span></div></div>
+        </article>
+        <div class="example-caption"><span>01 / 01</span><span>ONE PHOTO, ONE MOMENT</span></div>
+      </section>
+      <p class="account-note">ログイン方法は画面隅の「Nostr Login」から選べます。拡張機能・QR・接続URLの利用がおすすめです。<br />nsecは秘密鍵です。入力するとページ上の認証ライブラリが扱うため、接続先を確認してからご利用ください。</p>
+    </main>
+    <footer><a class="footer-brand" href="/about.html">h. ひとひら</a><span>NOTES LIVE ON NOSTR</span><a href="#top" class="back-top">ページの先頭へ ↑</a></footer>
+    <script src="/vendor/nostr-login-1.7.12.js" data-no-banner="false" data-theme="default" data-perms="sign_event:1" data-methods="connect,extension,local" data-title="ひとひら" data-description="写真と一言の日記を、Nostrで。"></script>
+    <script type="module" src="/about.js"></script>
+  </body>
+</html>

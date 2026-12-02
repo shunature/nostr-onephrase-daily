@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="写真と一言の日記を眺めるNostrクライアント。" />
+    <title>タイムライン — ひとひら</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="auth-pending">
+    <header class="topbar">
+      <a class="wordmark" href="/index.html" aria-label="ひとひら タイムライン"><span class="brand-mark">h.</span><span>ひとひら</span></a>
+      <nav class="nav-links" aria-label="ナビゲーション"><span class="current-page">タイムライン</span><a href="/about.html">この場所について</a></nav>
+      <div class="top-actions">
+        <details class="relay-status" id="relay-status">
+          <summary><i id="status-dot"></i><span id="status-text">リレー接続準備中</span><span class="relay-caret">⌄</span></summary>
+          <div class="relay-popover"><p>受信リレー</p><ul id="relay-list" aria-live="polite"></ul></div>
+        </details>
+        <button class="button button-dark" id="open-compose">一枚のこす <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="journal timeline-journal" id="journal" aria-label="写真の日記">
+        <div class="journal-heading"><div><p class="eyebrow">THE NOSTR JOURNAL</p><h1>みんなの日記<span>。</span></h1></div><p class="journal-aside">遠くの誰かの、<br />今日のひとひら。</p></div>
+        <div class="filter-notice"><span class="notice-mark">#</span><p>このタイムラインには、<strong id="filter-tags">設定タグ</strong>が付いた写真投稿のみ表示しています。</p></div>
+        <div class="tag-toolbar"><div class="tag-row" id="tag-row" aria-label="表示するタグ"></div><span class="feed-count" id="feed-count">読み込み中</span></div>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><div class="empty-mark">✳</div><p class="empty-title">まだ、ここにはありません。</p><p>タグがついた写真の投稿が届くまで、<br />もう少しお待ちください。</p><button class="text-button" id="refresh-feed">もう一度読み込む <span>↗</span></button></div>
+        <div class="load-error" id="load-error" hidden>リレーに接続できませんでした。少し待ってから再読み込みしてください。</div>
+      </section>
+    </main>
+    <footer><a class="footer-brand" href="/index.html">h. ひとひら</a><span>NOTES LIVE ON NOSTR</span><button class="logout-button" id="logout-button">ログアウト</button></footer>
+    <dialog id="compose-dialog" class="compose-dialog">
+      <form id="compose-form">
+        <div class="dialog-head"><div><p class="eyebrow">LEAVE A LITTLE NOTE</p><h2>今日の一枚</h2></div><button type="button" class="close-button" id="close-compose" aria-label="閉じる">×</button></div>
+        <label class="field-label" for="image-url">写真のURL</label><input id="image-url" type="url" placeholder="https://…" required />
+        <p class="field-hint">Web上で表示できる画像のURLを入力してください。</p>
+        <label class="field-label" for="note-text">一言</label><textarea id="note-text" maxlength="280" rows="4" placeholder="帰り道の風が、少しだけ秋だった。" required></textarea>
+        <div class="form-meta"><span>280文字まで</span><span id="char-count">0 / 280</span></div>
+        <div class="compose-foot"><span id="account-hint">投稿にはNostr署名拡張が必要です</span><button class="button button-dark" type="submit" id="publish-button">Nostrに投稿 <span>↗</span></button></div>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </dialog>
+    <script src="/vendor/nostr-login-1.7.12.js" data-no-banner="false" data-theme="default" data-perms="sign_event:1" data-methods="connect,extension,local" data-title="ひとひら" data-description="写真と一言の日記を、Nostrで。"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
